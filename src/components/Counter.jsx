@@ -6,18 +6,22 @@ const Counter = ({ value, duration = 2 }) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true });
 
+  const match = typeof value === 'string' ? value.match(/\d+/) : null;
+  const numericValue = match ? parseInt(match[0], 10) : 0;
+  const prefix = match ? value.substring(0, match.index) : '';
+  const suffix = match ? value.substring(match.index + match[0].length) : value;
+
   useEffect(() => {
-    if (isInView) {
-      const numericValue = parseInt(value.replace(/[^0-9]/g, ''));
+    if (isInView && match) {
       const controls = animate(0, numericValue, {
         duration,
         onUpdate: (latest) => setCount(Math.floor(latest)),
       });
       return () => controls.stop();
     }
-  }, [isInView, value, duration]);
+  }, [isInView, numericValue, duration, !!match]);
 
-  return <span ref={ref}>{count}{value.replace(/[0-9]/g, '')}</span>;
+  return <span ref={ref}>{match ? `${prefix}${count}${suffix}` : value}</span>;
 };
 
 export default Counter;
