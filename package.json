@@ -6,6 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+<<<<<<< HEAD
+=======
+    "lint": "eslint .",
+>>>>>>> 86a32bc5891010f60bfcf42d255d704b105e1d5a
     "preview": "vite preview"
   },
   "dependencies": {
