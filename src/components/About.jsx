@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import Counter from './Counter';
+import solarImg from '../assets/solar_diagnostics.png';
 
 const StatCard = ({ value, label }) => {
   return (
@@ -22,7 +23,6 @@ const About = () => {
   return (
     <section id="about" className="about-section">
       <div className="about-bg">
-        <img src="/images/about_bg.png" alt="Epic Solar Farm Background" className="about-section-img" />
         <div className="about-overlay"></div>
       </div>
 
@@ -44,8 +44,12 @@ const About = () => {
             viewport={{ once: true }}
             className="about-image-wrapper"
           >
-            <div className="about-image-frame glass">
-              <img src="/images/about_v2.png" alt="Solar Diagnostics" className="about-display-img" />
+            <div className="about-image-frame glass overflow-hidden rounded-3xl border border-amber-500/20 shadow-xl">
+              <img 
+                src={solarImg} 
+                alt="Solar Diagnostics" 
+                className="w-full h-full object-cover max-h-[350px] rounded-3xl hover:scale-105 transition-transform duration-500" 
+              />
             </div>
           </motion.div>
 

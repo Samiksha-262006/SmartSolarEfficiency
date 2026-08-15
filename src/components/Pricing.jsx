@@ -56,7 +56,6 @@ const Pricing = () => {
   return (
     <section id="pricing" className="pricing-section">
       <div className="pricing-bg">
-        <img src="/images/pricing_bg_v2.png" alt="Pricing BG" className="pricing-img" />
         <div className="pricing-overlay"></div>
       </div>
 
@@ -102,7 +101,7 @@ const Pricing = () => {
               <motion.button 
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className={`plan-button ${plan.popular ? 'btn-primary' : 'btn-outline'}`}
+                className="plan-button btn-primary"
               >
                 {plan.button}
               </motion.button>

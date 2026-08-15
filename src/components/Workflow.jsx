@@ -71,7 +71,6 @@ const Workflow = () => {
   return (
     <section id="workflow" className="workflow-section">
       <div className="workflow-bg">
-        <img src="/images/workflow_v4.png" alt="Workflow BG" className="workflow-img" />
         <div className="workflow-overlay"></div>
       </div>
 

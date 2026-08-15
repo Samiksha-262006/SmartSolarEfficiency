@@ -5,7 +5,6 @@ const Hero = () => {
   return (
     <section id="hero" className="hero-section">
       <div className="hero-bg">
-        <img src="/images/hero_v2.png" alt="Solar Farm" className="hero-img" />
         <div className="hero-overlay"></div>
         <div className="floating-particles">
           {[...Array(20)].map((_, i) => (
